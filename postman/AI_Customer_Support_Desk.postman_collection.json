@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "AI Customer Support Desk API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "ticketId", "value": "TKT-1001" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Get Ticket Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tickets/stats"
+      }
+    },
+    {
+      "name": "List / Search Tickets",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tickets?status=All&search="
+      }
+    },
+    {
+      "name": "Create Ticket",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Test User\",\n  \"customerEmail\": \"test@example.com\",\n  \"subject\": \"Cannot export invoice PDF\",\n  \"description\": \"Download button shows an error on Billing page.\",\n  \"category\": \"Billing\",\n  \"priority\": \"High\"\n}"
+        },
+        "url": "{{baseUrl}}/tickets"
+      }
+    },
+    {
+      "name": "Update Ticket Status",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\"\n}"
+        },
+        "url": "{{baseUrl}}/tickets/{{ticketId}}/status"
+      }
+    },
+    {
+      "name": "List FAQs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/faqs"
+      }
+    },
+    {
+      "name": "Create FAQ",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"How do I enable two-factor authentication?\",\n  \"answer\": \"Open Security Settings and scan the QR code using your authenticator app.\",\n  \"category\": \"Account\"\n}"
+        },
+        "url": "{{baseUrl}}/faqs"
+      }
+    },
+    {
+      "name": "AI RAG Chat",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"How do I reset my account password?\"\n}"
+        },
+        "url": "{{baseUrl}}/ai/chat"
+      }
+    },
+    {
+      "name": "AI Suggest Ticket Reply",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/ai/suggest-reply/{{ticketId}}"
+      }
+    }
+  ]
+}
